@@ -15,3 +15,17 @@ Here's a simple analogy: Think of the stack as a stack of plates. You add a plat
 In contrast to the stack, there's also the "heap," which is another region of memory used for dynamic memory allocation. Objects allocated on the heap have a longer lifespan and must be explicitly deallocated when they are no longer needed, whereas stack-based memory management is more automatic.
 
 In C#, value type variables (e.g., `int`, `float`, `char`) are typically stored on the stack, which is why they are often referred to as "value types stored on the stack." This makes them efficient for short-lived data.
+
+
+Feature	Stack	Heap
+Memory type	Static	Dynamic
+Data types stored	Local variables, method parameters, return values	Objects, arrays, other managed data types
+Access	Fast	Slow
+Lifetime	Method call	Until garbage collected
+
+
+https://docs.google.com/spreadsheets/d/1PEjH9um3yirvF1Hb89mXqpmnDIrvWRrG80qzPxiGtKU/edit?usp=sharing
+
+
+
+
