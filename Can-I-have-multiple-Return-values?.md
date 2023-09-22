@@ -58,6 +58,9 @@ Which method you choose to use depends on your specific needs. If you only need 
 To read more on tuple 
 https://g.co/bard/share/a70309947a7c
 
+What are different type of vectors in C# ?
+
+
 
 
 
