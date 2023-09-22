@@ -159,3 +159,89 @@ class MyDerivedClass : MyAbstractClass
 In this example, `MyAbstractClass` contains an abstract method `AbstractMethod1` and a concrete method `ConcreteMethod`. The derived class `MyDerivedClass` inherits from `MyAbstractClass` and provides an implementation for `AbstractMethod1`. However, it doesn't need to provide an implementation for `ConcreteMethod` because it's not an abstract method.
 
 So, you can have a mix of abstract and concrete methods in an abstract class, and derived classes are only required to implement the abstract methods declared in the base abstract class.
+
+---------------------------------------------------------------------------------------------------------------
+Certainly! Let's compare abstract classes with another concept in C#: interfaces.
+
+**Abstract Classes:**
+1. Abstract classes can have both abstract (unimplemented) methods and concrete (implemented) methods.
+2. Abstract classes can have fields (variables) with access modifiers, constructors, and properties.
+3. You can inherit from only one abstract class in C# due to single inheritance limitation.
+4. Abstract classes are useful when you want to provide a common base implementation for derived classes while leaving some methods to be implemented by the derived classes.
+5. Abstract classes can contain member variables (fields) that can store data specific to the class.
+6. Abstract classes support access modifiers (public, protected, internal, private) for their members.
+
+**Interfaces:**
+1. Interfaces only contain method signatures (without implementations). All interface methods are implicitly abstract.
+2. Interfaces don't have fields, constructors, or properties with implementations.
+3. You can implement multiple interfaces in a single class, allowing for multiple inheritance of method contracts.
+4. Interfaces are useful when you want to define a contract that multiple classes can adhere to. Classes implementing an interface must provide implementations for all its members.
+5. Interfaces don't contain member variables; they only define method signatures.
+6. Interface members are implicitly public and cannot have access modifiers (except for explicit interface implementation).
+
+Here's a quick example to illustrate the difference:
+
+```csharp
+// Abstract class
+abstract class MyAbstractClass
+{
+    public void ConcreteMethod()
+    {
+        // Concrete implementation
+    }
+
+    public abstract void AbstractMethod();
+}
+
+// Interface
+interface IMyInterface
+{
+    void InterfaceMethod();
+}
+
+class MyConcreteClass : MyAbstractClass, IMyInterface
+{
+    public override void AbstractMethod()
+    {
+        // Implementation of abstract method
+    }
+
+    public void InterfaceMethod()
+    {
+        // Implementation of interface method
+    }
+}
+```
+
+In this example, `MyAbstractClass` is an abstract class with a mixture of abstract and concrete methods, while `IMyInterface` is an interface with only method signatures. The `MyConcreteClass` inherits from `MyAbstractClass` and implements `IMyInterface`. This illustrates the key differences between the two concepts.
+
+
+
+---------------------------------------------------------------
+Interviewers may ask a variety of questions related to abstract classes to assess your understanding of object-oriented programming concepts. Here are some additional abstract class-related questions that might come up in interviews:
+
+1. **Why would you use an abstract class instead of an interface?** Explain the scenarios where using an abstract class is more appropriate than using an interface.
+
+2. **Can an abstract class have constructors?** Explain the role of constructors in abstract classes and how they differ from constructors in regular classes.
+
+3. **What is the purpose of an abstract property or method?** Describe situations where you might want to declare properties or methods as abstract in an abstract class.
+
+4. **How do you achieve multiple inheritance in C# using abstract classes?** Discuss the concept of multiple interface implementation vs. multiple inheritance through abstract classes.
+
+5. **Can an abstract class be sealed?** Explain the implications of marking an abstract class as sealed and why you might or might not want to do it.
+
+6. **What is the purpose of providing a default implementation in an abstract class?** Discuss scenarios where you might provide a default implementation for some methods in an abstract class.
+
+7. **How do you call an abstract method in a derived class?** Explain the process of implementing and invoking abstract methods in derived classes.
+
+8. **What is the difference between a regular virtual method and an abstract method?** Discuss the key distinctions between these two types of methods in terms of their implementation and usage.
+
+9. **What happens if you don't implement all abstract members of an abstract class in a derived class?** Explain the compiler's behavior when you leave some abstract members unimplemented.
+
+10. **How do you prevent instantiation of an abstract class?** Describe the techniques used to prevent creating instances of an abstract class.
+
+11. **Can you have a static method in an abstract class?** Discuss whether abstract classes can contain static members and their purpose.
+
+12. **What is the relationship between constructors in base and derived abstract classes?** Explain how constructors work when you inherit from an abstract class.
+
+Remember to be prepared to answer these questions and provide clear and concise explanations to demonstrate your understanding of abstract classes in C#.
