@@ -219,6 +219,55 @@ So, "Action" is for doing things, and "Func" is for doing things and getting res
 
 10. **Built-in Delegate Types:** C# provides several built-in delegate types like `Action` and `Func`, making it easier to work with delegates for common scenarios.
 
+
+----------------------------------------
+In C#, there are several built-in delegate types provided by the .NET Framework that serve common purposes. Here are some of the most commonly used built-in delegate types:
+
+1. **Action:** This delegate represents a method that takes no parameters and does not return a value (void). You can use it for methods that perform actions but don't produce results.
+
+   Example: `Action` can be used for methods like printing, logging, or triggering events.
+
+2. **Func:** This delegate represents a method that takes one or more parameters and returns a value. The last type parameter specifies the return type.
+
+   Example: `Func<int, int, int>` represents a method that takes two integers as input and returns an integer as the result.
+
+3. **Predicate:** This is a specialized delegate with a single parameter and a boolean return type. It is often used for methods that perform a test and return true or false.
+
+   Example: `Predicate<string>` can be used to test if a string meets a certain condition.
+
+4. **Comparison:** This delegate represents a method for comparing two objects and returning an integer that indicates their relative order.
+
+   Example: `Comparison<T>` can be used for sorting collections.
+
+5. **EventHandler:** This is a delegate used for handling events. It typically takes two parameters: the sender of the event and an `EventArgs` object containing event data.
+
+   Example: `EventHandler` is commonly used for handling UI events in Windows Forms and WPF applications.
+
+These built-in delegates provide a convenient way to work with methods that match their specific signatures. You can use them to pass methods as arguments to other methods, making your code more flexible and expressive.
+
+Here's an example of using the `Action` delegate:
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Action<string> printMessage = message => Console.WriteLine(message);
+
+        printMessage("Hello, World!");
+    }
+}
+```
+
+In this example, we define an `Action<string>` delegate called `printMessage` that takes a string as a parameter and prints it to the console. When we invoke `printMessage("Hello, World!")`, it prints the message as expected.
+----------------------------------------
+
+
+
+
+
 Delegates are essential in scenarios where you need to implement callbacks, event handling, or plug-in architectures. They enable loose coupling and extensibility in your code by allowing you to change or extend behavior dynamically at runtime.
 
 
