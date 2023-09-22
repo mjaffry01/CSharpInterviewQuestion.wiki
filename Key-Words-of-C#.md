@@ -324,4 +324,8 @@ Yes, there are more keywords in C# beyond the ones I've mentioned. Here are some
     - `unsafe` is used to declare a code block in which unsafe pointers and direct memory access are allowed.
     - It is typically used for low-level operations, such as interoperation with unmanaged code.
 
+*  IDisposable 
+*  IEnumerable 
+*  IComparable 
+
 These additional keywords provide more control and flexibility in various programming scenarios, such as managing memory, handling exceptions, and controlling access to class members.
