@@ -1,0 +1,1 @@
+https://bard.google.com/chat/41947bdff0b1a602?utm_source=sem&utm_medium=paid-media&utm_campaign=q3enIN_sem7#:~:text=Yes%2C%20you%20can,a%20better%20option.
