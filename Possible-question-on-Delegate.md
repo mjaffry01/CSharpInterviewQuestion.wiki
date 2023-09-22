@@ -100,3 +100,77 @@ In this code:
 5. When we invoke `multicastDelegate`, it calls both `Method1` and `Method2`, and you'll see the output from both methods.
 
 This demonstrates how multicast delegates can invoke multiple methods simultaneously, just like our magical megaphone in the analogy sends messages to multiple friends at once.
+
+
+
+What is an anonymous delegate?
+
+Explain how to create and use delegates without explicitly declaring a named method
+
+An anonymous delegate in C# is a delegate without a named method. It allows you to define and use delegate instances on the fly, typically for short, one-off operations where defining a separate named method would be overkill. Anonymous delegates are often used with event handlers, LINQ queries, and as arguments for methods that accept delegate parameters.
+
+Here's how to create and use an anonymous delegate:
+
+1. **Creating an Anonymous Delegate:**
+   
+   To create an anonymous delegate, you typically define it inline when it's needed, without explicitly declaring a named method. You specify the delegate's parameters and implementation right where you use it.
+
+   ```csharp
+   // Example 1: Using an anonymous delegate with a Func delegate
+   Func<int, int, int> add = delegate(int x, int y)
+   {
+       return x + y;
+   };
+
+   // Example 2: Using an anonymous delegate with an Action delegate
+   Action<string> printMessage = delegate(string message)
+   {
+       Console.WriteLine(message);
+   };
+   ```
+
+2. **Using an Anonymous Delegate:**
+
+   Once you've defined an anonymous delegate, you can use it just like any other delegate or method.
+
+   ```csharp
+   int result = add(5, 3); // Calls the anonymous delegate to perform addition.
+   printMessage("Hello, World!"); // Calls the anonymous delegate to print a message.
+   ```
+
+3. **Common Use Cases:**
+
+   - **Event Handlers:** Anonymous delegates are commonly used for event handling. For example, handling a button click event:
+   
+     ```csharp
+     button.Click += delegate(object sender, EventArgs e)
+     {
+         // Event handling code here.
+     };
+     ```
+
+   - **LINQ Queries:** Anonymous delegates can be used to define custom comparison functions or projections within LINQ queries.
+
+     ```csharp
+     var result = numbers.Where(delegate(int num)
+     {
+         return num % 2 == 0;
+     });
+     ```
+
+   - **Delegate Arguments:** You can pass anonymous delegates as arguments to methods that accept delegate parameters.
+
+     ```csharp
+     void ProcessNumbers(Func<int, int> operation)
+     {
+         int result = operation(5);
+         Console.WriteLine(result);
+     }
+
+     ProcessNumbers(delegate(int x)
+     {
+         return x * 2;
+     });
+     ```
+
+Anonymous delegates provide a convenient way to work with delegates when you don't want to declare separate named methods for simple operations. They help keep your code concise and focused.
