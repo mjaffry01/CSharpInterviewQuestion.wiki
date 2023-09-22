@@ -174,3 +174,70 @@ Here's how to create and use an anonymous delegate:
      ```
 
 Anonymous delegates provide a convenient way to work with delegates when you don't want to declare separate named methods for simple operations. They help keep your code concise and focused.
+
+
+
+What are events in C#, and how are they related to delegates?
+
+Events in C# are a mechanism that allows one class (the publisher or sender) to notify other classes (subscribers or receivers) about specific actions or occurrences. Events are related to delegates because they use delegates to implement the notification mechanism.
+
+Here's how events work in C#:
+
+1. **Delegate Declaration:** First, you declare a delegate type that defines the method signature for the event handler. This delegate type acts as a contract for all event handler methods.
+
+2. **Event Declaration:** Then, you declare an event of the delegate type within the class that will raise the event. This is typically done using the `event` keyword.
+
+3. **Subscribing to an Event:** Other classes (usually subscribers) can subscribe to the event by providing a method that matches the delegate's signature. When the event is raised, all subscribed methods are invoked.
+
+4. **Raising an Event:** When the publisher class wants to notify subscribers about an event, it invokes the event, which, in turn, calls all the subscribed event handler methods.
+
+Here's a simplified example:
+
+```csharp
+// Step 1: Declare a delegate type
+public delegate void MyEventHandler(object sender, EventArgs e);
+
+class Publisher
+{
+    // Step 2: Declare an event of the delegate type
+    public event MyEventHandler MyEvent;
+
+    public void RaiseEvent()
+    {
+        // Step 4: Raise the event
+        MyEvent?.Invoke(this, EventArgs.Empty);
+    }
+}
+
+class Subscriber
+{
+    public void HandleEvent(object sender, EventArgs e)
+    {
+        Console.WriteLine("Event handled by Subscriber");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Publisher publisher = new Publisher();
+        Subscriber subscriber = new Subscriber();
+
+        // Step 3: Subscribe to the event
+        publisher.MyEvent += subscriber.HandleEvent;
+
+        // Raise the event, and the subscriber's HandleEvent method is called
+        publisher.RaiseEvent();
+    }
+}
+```
+
+In this example:
+
+- We declare a delegate type `MyEventHandler`.
+- The `Publisher` class declares an event `MyEvent` of type `MyEventHandler`.
+- The `Subscriber` class provides a method `HandleEvent` that matches the delegate's signature and subscribes to the event.
+- In the `Main` method, we create instances of `Publisher` and `Subscriber`, subscribe to the event, and raise the event. When the event is raised, the `HandleEvent` method of the `Subscriber` class is called.
+
+Events provide a way to achieve loose coupling between classes, allowing one class to notify others about specific occurrences without needing to know the details of the subscribers.
