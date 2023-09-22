@@ -14,7 +14,7 @@ Let's explore the differences between them and provide examples of each.
 
 2. **Directly Contain Data:** Value types directly contain the data they represent. When you assign a value type variable to another variable, a copy of the data is made.
 
-3. **[[https://github.com/mjaffry01/CSharpInterviewQuestion/wiki/Stored-on-the-stack|Stored on the stack]]:** Value types are typically immutable, meaning their values cannot be changed after they are assigned.
+3. **Immutable:** Value types are typically immutable, meaning their values cannot be changed after they are assigned.
 
 4. **Examples of Value Types:** `int`, `float`, `char`, `bool`, `struct`, `enum`, etc.
 
