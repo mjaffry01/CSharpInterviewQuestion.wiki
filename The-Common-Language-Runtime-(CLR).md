@@ -1,4 +1,4 @@
-The Common Language Runtime (CLR) is a managed execution environment that manages the execution of programs written in any of several supported languages, including C#. The CLR is a core component of the .NET Framework and is responsible for loading, executing, and managing .NET applications.
+![CLR](https://en.m.wikipedia.org/wiki/File:Overview_of_the_Common_Language_Infrastructure.svg)The Common Language Runtime (CLR) is a managed execution environment that manages the execution of programs written in any of [https://g.co/bard/share/442594fef7aa](CLR), including C#. The CLR is a core component of the .NET Framework and is responsible for loading, executing, and managing .NET applications.
 
 When a C# program is compiled, it is converted into an intermediate language called Common Intermediate Language (CIL). CIL is a machine-independent language, meaning that it can be executed on any platform that has the CLR installed.
 
